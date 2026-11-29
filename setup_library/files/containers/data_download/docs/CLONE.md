@@ -70,6 +70,14 @@ While copying, it highlights bytes copied and an estimated percentage based on
 used space for that filesystem: USB content, SD root, or SD boot. SD progress
 resets for the boot-files stage. Used space includes filesystem metadata and
 allocation overhead, so this estimate can differ from the final copied bytes.
+Copy progress also shows average copy speed and approximate time left in the
+current stage. Speed uses rsync's logical byte counter and elapsed stage time;
+it measures copy throughput, not physical device writes. Time remaining uses
+rsync's file-byte percentage, avoiding allocated-space differences for sparse
+files. It appears after at least 1% progress and can change while rsync discovers
+more files or the drive slows down. SD root and boot estimates are separate;
+they exclude later stages and the final flush/unmount. Sparse files and write
+caching can make the displayed speed higher than the device's sustained speed.
 Formatting and final writes show an indeterminate bar. After the copy is synced
 and the destination is successfully unmounted, the page shows **Copy complete**,
 100%, and a message that the destination is safely ejected.
@@ -207,6 +215,10 @@ retrying; a larger destination may be needed if the new capacity check rejects i
 `GET /api/state` includes `clone.available`, `clone.status`, `clone.message`,
 and, while working, the source, destination, `phase`, and `copied` byte count.
 Copy phases include `copy_total` (estimated used bytes for that filesystem).
+They also include `copy_rate` (average logical bytes/second) and
+`copy_eta_seconds` (estimated seconds left in the current stage). Unknown values
+are `null`; both reset for each filesystem. ETA stays unknown at 0% or 100%,
+since the file list can still grow and cleanup must finish before completion.
 Stopping and failure-recovery restarting phases include `containers_done` and
 `containers_total`. Successful copying and unmounting set `copy_complete: true`.
 The subsequent phases are `awaiting_removal`, `rebooting`, or `reboot_failed`.

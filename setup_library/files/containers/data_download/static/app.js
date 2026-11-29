@@ -360,6 +360,11 @@ async function download(ids) {
   catch (error) { notice(error.message); }
 }
 function uploadCategory() { return document.querySelector('[name="upload-category"]:checked').value; }
+function cloneTimeRemaining(seconds) {
+  const minutes = Math.max(1, Math.ceil(seconds / 60));
+  const hours = Math.floor(minutes / 60), rest = minutes % 60;
+  return hours ? `${hours}h${rest ? ` ${rest}m` : ""}` : `${minutes}m`;
+}
 /**
  * Show progress for the current host-reported stage, not an overall ETA.
  * Container stages count containers; copying stages estimate bytes per
@@ -398,6 +403,14 @@ function renderCloneProgress(info) {
       bar.value = percent;
       label.textContent = `Copied ${bytes(copied)} of about ${bytes(total)} · ≈${percent}% of this stage`;
     } else label.textContent = `Copied ${bytes(copied)} in this stage`;
+    if (Number.isFinite(info.copy_rate) && info.copy_rate > 0) {
+      label.textContent += ` · Average copy speed ${bytes(info.copy_rate)}/s`;
+    }
+    if (Number.isFinite(info.copy_eta_seconds) && info.copy_eta_seconds > 0) {
+      label.textContent += ` · ≈${cloneTimeRemaining(info.copy_eta_seconds)} left in this stage`;
+    } else if ("copy_eta_seconds" in info) {
+      label.textContent += " · Estimating time remaining…";
+    }
   } else if (info.phase === "finalizing") label.textContent = "Finishing writes and safely unmounting…";
   else if (info.phase === "formatting") label.textContent = "Preparing the destination…";
 }

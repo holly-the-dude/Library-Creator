@@ -163,6 +163,27 @@ test('Clone progress counts containers and estimates USB and SD copy stages', ()
   assert.equal(u.nodes.get('clone-progress').value, undefined);
 });
 
+test('Clone progress shows average speed and time left for each copy stage', () => {
+  const u = ui();
+  for (const phase of ['copying_usb', 'copying_root', 'copying_boot']) {
+    u.run(`state.clone={status:'running',phase:'${phase}',copied:1024**3,copy_total:4*1024**3,
+      copy_rate:12.5*1024**2,copy_eta_seconds:3900}; renderClone();`);
+    assert.match(u.nodes.get('clone-progress-text').textContent, /Average copy speed 12.5 MiB\/s.*≈1h 5m left in this stage/);
+  }
+  for (const [seconds, expected] of [[1, '1m'], [60, '1m'], [61, '2m'], [3600, '1h'], [86400, '24h']]) {
+    u.run(`state.clone.copy_eta_seconds=${seconds}; renderClone();`);
+    assert.ok(u.nodes.get('clone-progress-text').textContent.includes(`≈${expected} left in this stage`));
+  }
+  u.run(`state.clone.copy_rate=null; state.clone.copy_eta_seconds=null; renderClone();`);
+  assert.match(u.nodes.get('clone-progress-text').textContent, /Estimating time remaining/);
+  assert.doesNotMatch(u.nodes.get('clone-progress-text').textContent, /Average copy speed|null|NaN/);
+  u.run(`state.clone.copy_rate=12.5*1024**2; state.clone.copy_eta_seconds=60;
+    state.clone.phase='finalizing'; renderClone();`);
+  assert.doesNotMatch(u.nodes.get('clone-progress-text').textContent, /speed|left in this stage/);
+  u.run(`state.clone.copy_complete=true; renderClone();`);
+  assert.doesNotMatch(u.nodes.get('clone-progress-text').textContent, /speed|left in this stage/);
+});
+
 test('Clone progress waits for cleanup and supports older helpers that restart readers', () => {
   const u = ui();
   for (const phase of ['preparing', 'formatting', 'finalizing']) {

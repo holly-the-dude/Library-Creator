@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 """Host-only clone bridge. Never run in the downloader container.
-V1.3
+V1.4
 Fixed JSON actions over a root-only systemd socket; no caller-supplied commands.
 All destructive work is confined to a recently inspected, unused USB disk.
 """
@@ -33,22 +33,38 @@ def run(*args, input=None, timeout=60):
 
 def copy_files(args, update):
     """Stream rsync counters without buffering hours of progress in memory."""
+    started = time.monotonic()
+    progress = {'copied': 0, 'copy_rate': None, 'copy_eta_seconds': None}
+    update(**progress)  # Reset speed/ETA between USB, SD root and SD boot copies.
     with tempfile.TemporaryFile(mode='w+') as errors:
         with subprocess.Popen(['rsync', '--info=progress2', *args], text=True,
-                              stdout=subprocess.PIPE, stderr=errors) as process:
-            last = 0
-            copied = 0
+                              stdout=subprocess.PIPE, stderr=errors,
+                              env={**os.environ, 'LC_ALL': 'C'}) as process:
+            last = started - 1
             for line in process.stdout:
-                match = re.match(r'\s*([\d,]+)\s+\d+%', line)
+                match = re.match(r'\s*([\d,]+)B?\s+(\d+)%', line)
                 if match:
                     copied = int(match[1].replace(',', ''))
-                    if time.monotonic() - last >= 1:
-                        update(copied=copied)
-                        last = time.monotonic()
+                    percent = int(match[2])
+                    now = time.monotonic()
+                    elapsed = now - started
+                    rate = copied / elapsed if elapsed > 0 and copied > 0 else None
+                    # Rsync's percentage uses logical file bytes, unlike the
+                    # allocated-space capacity estimate. Its total can grow as
+                    # directories are scanned. Never treat 100% as completion.
+                    # Do not read rsync's time column: summary rows can show
+                    # elapsed time instead of remaining time, depending on version.
+                    eta = elapsed * (100 - percent) / percent if rate and 0 < percent < 100 else None
+                    progress = {'copied': copied, 'copy_rate': rate, 'copy_eta_seconds': eta}
+                    if now - last >= 1:
+                        update(**progress)
+                        last = now
             if process.wait():
                 errors.seek(0)
                 raise ValueError('Copy failed: ' + errors.read()[-1200:])
-            update(copied=copied)  # Publish the final counter even inside the throttle window.
+            # Publish the final counter even inside the throttle window. The
+            # caller still needs to flush writes and unmount the destination.
+            update(**{**progress, 'copy_eta_seconds': None})
 
 
 def walk(node):

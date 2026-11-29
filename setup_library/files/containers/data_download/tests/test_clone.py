@@ -351,10 +351,53 @@ class CopyProgressTests(unittest.TestCase):
         process.stdout = io.StringIO('  1,024  50% 1MB/s\n  2,048 100% 1MB/s\n')
         process.wait.return_value = 0
         update = MagicMock()
-        with patch.object(host.subprocess, 'Popen') as popen, patch.object(host.time, 'monotonic', return_value=10):
+        with patch.object(host.subprocess, 'Popen') as popen, \
+             patch.object(host.time, 'monotonic', side_effect=[0, 2, 2.5]):
             popen.return_value.__enter__.return_value = process
             host.copy_files(['-rtx', '/source/', '/destination/'], update)
-        self.assertEqual([c.kwargs['copied'] for c in update.call_args_list], [1024, 2048])
+        self.assertEqual([c.kwargs['copied'] for c in update.call_args_list], [0, 1024, 2048])
+        self.assertEqual(update.call_args_list[1].kwargs['copy_rate'], 512)
+        self.assertEqual(update.call_args_list[1].kwargs['copy_eta_seconds'], 2)
+        self.assertEqual(update.call_args.kwargs['copy_rate'], 2048 / 2.5)
+        self.assertIsNone(update.call_args.kwargs['copy_eta_seconds'])
+
+    def test_eta_uses_file_percentage_and_elapsed_time_not_summary_time(self):
+        process = MagicMock()
+        # Both legacy byte counters and newer counters with a B suffix work.
+        # Rsync's summary time can be elapsed, rather than time remaining.
+        process.stdout = io.TextIOWrapper(io.BytesIO(
+            b'  10,485,760 25% 1MB/s 0:59:59 (xfr#1, ir-chk=3/4)\r'
+            b'  20,971,520B 50% 1MB/s 0:59:59 (xfr#2, to-chk=2/4)\r'))
+        process.wait.return_value = 0
+        update = MagicMock()
+        with patch.object(host.subprocess, 'Popen') as popen, \
+             patch.object(host.time, 'monotonic', side_effect=[100, 110, 120]):
+            popen.return_value.__enter__.return_value = process
+            host.copy_files(['-rtx', '/source/', '/destination/'], update)
+        samples = [c.kwargs for c in update.call_args_list]
+        self.assertEqual([s['copy_eta_seconds'] for s in samples], [None, 30, 20, None])
+        self.assertEqual(samples[1]['copy_rate'], host.MIB)
+        self.assertEqual(samples[2]['copy_rate'], host.MIB)
+        self.assertEqual(popen.call_args.kwargs['env']['LC_ALL'], 'C')
+
+    def test_each_copy_resets_metrics_and_unknown_percentages_have_no_eta(self):
+        process = MagicMock()
+        process.stdout = io.StringIO('  0 0%\n  1,024 0%\n  2,048 100%\n  3,072 120%\n')
+        process.wait.return_value = 0
+        cloner = host.Cloner()
+        cloner.update(copied=999, copy_rate=123, copy_eta_seconds=456)
+        samples = []
+        def update(**values):
+            cloner.update(**values)
+            samples.append(cloner.status())
+        with patch.object(host.subprocess, 'Popen') as popen, \
+             patch.object(host.time, 'monotonic', side_effect=[0, 0, 2, 4, 6]):
+            popen.return_value.__enter__.return_value = process
+            host.copy_files(['-rtx', '/source/', '/destination/'], update)
+        self.assertEqual(samples[0]['copied'], 0)
+        self.assertIsNone(samples[0]['copy_rate'])
+        self.assertTrue(all(s['copy_eta_seconds'] is None for s in samples))
+        self.assertTrue(all(s['copy_rate'] is None or s['copy_rate'] > 0 for s in samples))
 
     def test_failed_copy_does_not_publish_a_successful_final_counter(self):
         process = MagicMock()
@@ -365,7 +408,8 @@ class CopyProgressTests(unittest.TestCase):
             popen.return_value.__enter__.return_value = process
             with self.assertRaisesRegex(ValueError, 'Copy failed'):
                 host.copy_files(['-rtx', '/source/', '/destination/'], update)
-        update.assert_called_once_with(copied=1024)
+        self.assertEqual([c.kwargs['copied'] for c in update.call_args_list], [0, 1024])
+        self.assertIsNone(update.call_args.kwargs['copy_eta_seconds'])
 
 
 class CopyCapacityTests(unittest.TestCase):
