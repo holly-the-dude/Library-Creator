@@ -1,21 +1,22 @@
 # Walkthrough videos
 
-These MP4 walkthroughs show how to install and use Library-Creator. Open a link
-to watch or download the video; if GitHub does not play it inline, use its
-download option and open the file in your video player.
+These MP4 walkthroughs show how to install and use Library-Creator. Use
+**Watch video** to play each walkthrough on Library Depository. The **Video**
+links point to the files in this repository for downloading; GitHub cannot
+preview these large files directly.
 
-| Topic | Video |
-| --- | --- |
-| Raspberry Pi installation | [Install to Raspberry Pi](videos/Install%20to%20Raspberry%20Pi.mp4) |
-| Adding content | [Library - Add - Main](videos/Library%20-%20Add%20-%20Main.mp4) |
-| Adding music | [Library - Add - Music](videos/Library%20-%20Add%20-%20Music.mp4) |
-| Adding your own files | [Library - Add Your Own Data](videos/Library%20-%20Add%20Your%20Own%20Data.mp4) |
-| Books | [Library - Books](videos/Library%20-%20Books.mp4) |
-| Maps | [Library - Maps](videos/Library%20-%20Maps.mp4) |
-| Wikipedia and Kiwix content | [Library - Wiki](videos/Library%20-%20Wiki.mp4) |
-| Meshtastic | [Library - Meshtastic](videos/Library%20-%20Meshtastic.mp4) |
-| Office apps | [Library - Office Apps](videos/Library%20-%20Office%20Apps.mp4) |
-| Cloning and backup | [Library - Cloning - Backup](videos/Library%20-%20Cloning%20-%20Backup.mp4) |
+| Topic | Video | Watch video |
+| --- | --- | --- |
+| Raspberry Pi installation | [Install to Raspberry Pi](videos/Install%20to%20Raspberry%20Pi.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-install) |
+| Adding content | [Library - Add - Main](videos/Library%20-%20Add%20-%20Main.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-add-content) |
+| Adding music | [Library - Add - Music](videos/Library%20-%20Add%20-%20Music.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-add-music) |
+| Adding your own files | [Library - Add Your Own Data](videos/Library%20-%20Add%20Your%20Own%20Data.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-own-data) |
+| Books | [Library - Books](videos/Library%20-%20Books.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-books) |
+| Maps | [Library - Maps](videos/Library%20-%20Maps.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-maps) |
+| Wikipedia and Kiwix content | [Library - Wiki](videos/Library%20-%20Wiki.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-wiki) |
+| Meshtastic | [Library - Meshtastic](videos/Library%20-%20Meshtastic.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-meshtastic) |
+| Office apps | [Library - Office Apps](videos/Library%20-%20Office%20Apps.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-office) |
+| Cloning and backup | [Library - Cloning - Backup](videos/Library%20-%20Cloning%20-%20Backup.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-cloning) |
 
 ## Watch offline on the Library
 
