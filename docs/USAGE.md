@@ -10,6 +10,11 @@ laptop with WiFi.
 If you are setting up a new device, see [INSTALL.md](INSTALL.md). If you want to add or
 change content or understand how it works, see [DEVELOPERS.md](DEVELOPERS.md).
 
+Prefer a video? See the [walkthrough videos](WALKTHROUGHS.md) for adding content,
+using the apps, and cloning or backups. On a device installed with these videos,
+open **_walkthrough_videos** under **Browse the library** on the home page to
+watch them offline.
+
 ---
 
 ## Connecting to the Library

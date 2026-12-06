@@ -78,6 +78,26 @@ ensure_trixie() {
     return "$status"
 }
 
+copy_walkthrough_videos() {
+    local source="$1/docs/videos"
+    local destination="/Library/library/_walkthrough_videos"
+    if [[ ! -d "$source" ]]; then
+        msg_error "Missing $source. Use the complete source folder including docs/videos."
+        return 1
+    fi
+    # Existing labelled drives skip formatting and may not yet be mounted.
+    if ! mountpoint -q "/Library"; then
+        if ! mount -L Library_USB "/Library"; then
+            msg_error "Cannot mount Library_USB at /Library to copy walkthrough videos."
+            return 1
+        fi
+    fi
+    msg_step "Copying walkthrough videos to $destination..."
+    mkdir -p "$destination" || return 1
+    cp -r "$source/." "$destination/" || return 1
+    msg_ok "Walkthrough videos are available in _walkthrough_videos on the Library."
+}
+
 banner() {
     echo -e "${CYAN}╔══════════════════════════════════════════════════╗${NC}"
     echo -e "${CYAN}║${WHITE}       Library Bootstrap Installer                ${CYAN}║${NC}"
@@ -609,6 +629,7 @@ do_first_boot() {
     else
         msg_info "No USB device found - skipping"
     fi
+    copy_walkthrough_videos "$repository" || return 1
     apt-get -y update
     apt-get -y upgrade
     apt-get -y install partclone fsarchiver

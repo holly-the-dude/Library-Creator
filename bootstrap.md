@@ -119,11 +119,18 @@ See the [Office guide](setup_library/files/containers/craft_apps/README.md).
 ### First Boot
 
 1. Prepare and mount the USB content storage, including its base content layout.
-2. Install system packages and copy the checkout into `/root/install`.
-3. Run `reconstitute.sh`, `update_rasbase.sh`, then `build_pods.sh` from
+2. Copy `docs/videos/` to `/Library/library/_walkthrough_videos`, mounting an
+   existing `Library_USB` drive first if needed. Stop if the source videos are
+   missing, the drive cannot be mounted, or the copy fails.
+3. Install system packages and copy the checkout into `/root/install`.
+4. Run `reconstitute.sh`, `update_rasbase.sh`, then `build_pods.sh` from
    `setup_library/files/containers` to load the old base, update it and build services.
-4. Configure the selected TFT or HDMI display and install remaining utilities.
-5. Configure networking and schedule `/root/bootstrap --auto`, then reboot.
+5. Configure the selected TFT or HDMI display and install remaining utilities.
+6. Configure networking and schedule `/root/bootstrap --auto`, then reboot.
+
+The [walkthrough video index](docs/WALKTHROUGHS.md) links all included videos.
+Once installed, open **_walkthrough_videos** under **Browse the library** on
+the Library home page to watch them offline.
 
 The build includes both `localhost/meshtastic:latest` and
 `localhost/meshflash:latest`. The build script requires both radio Containerfiles.
@@ -185,6 +192,7 @@ from the previous stage. Later stages still run automatically after reboot.
 | `/root/installplay.log` | Ansible installation output |
 | `/root/start_library.yml` | Deployed runtime startup playbook |
 | `/Library/` | Mounted content storage and persistent service data |
+| `/Library/library/_walkthrough_videos/` | Installed walkthrough videos for offline viewing |
 
 Stage flags are not a complete success record: First Boot and Third Boot create
 their flags before finishing their work. After a failure, inspect the logs before

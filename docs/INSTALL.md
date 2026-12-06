@@ -9,6 +9,11 @@ If you are a developer wanting to understand or modify how the system is built, 
 [DEVELOPERS.md](DEVELOPERS.md) instead. Once your device is running, see
 [USAGE.md](USAGE.md) for how to use it.
 
+For a video demonstration, watch [Install to Raspberry Pi](videos/Install%20to%20Raspberry%20Pi.mp4).
+The complete [walkthrough video index](WALKTHROUGHS.md) also covers content and
+apps. Bootstrap copies the videos to `/Library/library/_walkthrough_videos`
+during First Boot so they are available offline from the Library home page.
+
 ---
 
 ## What you are building

@@ -45,6 +45,7 @@ Pick the guide that matches what you're doing:
 | <img src="docs/icons/png/usage.png" alt="" height="18" align="absmiddle"> **[Usage Guide](docs/USAGE.md)** | **Use** a Library device that's already running - connect, browse Wikipedia, play music, read books, view maps, and send Meshtastic messages. No technical knowledge needed. |
 | <img src="docs/icons/png/install.png" alt="" height="18" align="absmiddle"> **[Install Guide](docs/INSTALL.md)** | **Build/set up** a device: flash the Pi, run the installer, and get a working Library. |
 | <img src="docs/icons/png/developer.png" alt="" height="18" align="absmiddle"> **[Dev Guide](docs/DEVELOPERS.md)** | **Understand or modify** how it works - architecture, container build pipeline, and adding new services. |
+| **[Walkthrough Videos](docs/WALKTHROUGHS.md)** | **Watch** installation, adding content, using the apps, and cloning or backup walkthroughs. Also copied onto the Library for offline viewing. |
 
 Additional reference:
 
