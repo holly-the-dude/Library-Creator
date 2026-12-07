@@ -8,6 +8,7 @@ preview these large files directly.
 | Topic | Video | Watch video |
 | --- | --- | --- |
 | Raspberry Pi installation | [Install to Raspberry Pi](videos/Install%20to%20Raspberry%20Pi.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-install) |
+| x86 installation | [Library - Install on x86](videos/Library%20-%20Install%20on%20x86.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-install-x86) |
 | Adding content | [Library - Add - Main](videos/Library%20-%20Add%20-%20Main.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-add-content) |
 | Adding music | [Library - Add - Music](videos/Library%20-%20Add%20-%20Music.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-add-music) |
 | Adding your own files | [Library - Add Your Own Data](videos/Library%20-%20Add%20Your%20Own%20Data.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-own-data) |
@@ -17,6 +18,11 @@ preview these large files directly.
 | Meshtastic | [Library - Meshtastic](videos/Library%20-%20Meshtastic.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-meshtastic) |
 | Office apps | [Library - Office Apps](videos/Library%20-%20Office%20Apps.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-office) |
 | Cloning and backup | [Library - Cloning - Backup](videos/Library%20-%20Cloning%20-%20Backup.mp4) | [Watch video](https://librarydepository.com/videos.html#walkthrough-cloning) |
+
+The x86 walkthrough is for the separate
+[Debian installer](https://github.com/holly-the-dude/debian_bootstrap) and
+[Library-Creator_x86](https://github.com/holly-the-dude/Library-Creator_x86)
+projects. Use their written instructions when installing on a PC.
 
 ## Watch offline on the Library
 

@@ -14,6 +14,11 @@ The complete [walkthrough video index](WALKTHROUGHS.md) also covers content and
 apps. Bootstrap copies the videos to `/Library/library/_walkthrough_videos`
 during First Boot so they are available offline from the Library home page.
 
+Installing on an x86 PC? Watch [Library - Install on x86](https://librarydepository.com/videos.html#walkthrough-install-x86)
+and follow the separate [Debian installer](https://github.com/holly-the-dude/debian_bootstrap)
+and [Library-Creator_x86](https://github.com/holly-the-dude/Library-Creator_x86)
+guides. This installation guide covers Raspberry Pi hardware.
+
 ---
 
 ## What you are building
