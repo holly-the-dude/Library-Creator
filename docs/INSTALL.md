@@ -9,12 +9,12 @@ If you are a developer wanting to understand or modify how the system is built, 
 [DEVELOPERS.md](DEVELOPERS.md) instead. Once your device is running, see
 [USAGE.md](USAGE.md) for how to use it.
 
-For a video demonstration, watch [Install to Raspberry Pi](https://librarydepository.com/videos.html#walkthrough-install).
+For a video demonstration, watch <a href="https://librarydepository.com/watch-install.html" target="_blank" rel="noopener noreferrer">Install to Raspberry Pi</a>.
 The complete [walkthrough video index](WALKTHROUGHS.md) also covers content and
 apps. Bootstrap copies the videos to `/Library/library/_walkthrough_videos`
 during First Boot so they are available offline from the Library home page.
 
-Installing on an x86 PC? Watch [Library - Install on x86](https://librarydepository.com/videos.html#walkthrough-install-x86)
+Installing on an x86 PC? Watch <a href="https://librarydepository.com/watch-install-x86.html" target="_blank" rel="noopener noreferrer">Library - Install on x86</a>
 and follow the separate [Debian installer](https://github.com/holly-the-dude/debian_bootstrap)
 and [Library-Creator_x86](https://github.com/holly-the-dude/Library-Creator_x86)
 guides. This installation guide covers Raspberry Pi hardware.
